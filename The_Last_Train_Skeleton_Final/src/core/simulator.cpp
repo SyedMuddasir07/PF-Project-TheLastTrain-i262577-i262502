@@ -139,3 +139,81 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
     applyResourceDelta(energy, time, COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);
     return true;
 }
+
+bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
+                      int &energy, int &time, int &score,
+                      char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount,
+                      bool objectives[NUM_OBJECTIVES])
+{
+
+    if (!hasItem(inventory, inventoryCount, itemSymbol))
+        return false;
+
+    int deltaenergy = COST_ITEM_USE_ENERGY;
+    int deltatime = COST_ITEM_USE_TIME;
+    bool consume = true;
+
+    if (itemSymbol == ENT_ENERGY_PACK)
+    {
+        deltaenergy += BONUS_ENERGY_PACK;
+    }
+    else if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
+    {
+        deltatime += BONUS_EMERGENCY_TOOLKIT;
+    }
+    else if (itemSymbol == ENT_OBSERVATION_TOKEN)
+    {
+        deltatime += BONUS_OBSERVATION_TOKEN;
+    }
+    else if (itemSymbol == ENT_FUSE)
+    {
+        if (currentFloor == 3 && currentRoom == 4)
+        {
+            if (installFuseControlPanel(inventory, inventoryCount, objectives, score))
+            {
+                consume = false;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else
+        {
+            return false;
+        }
+    }
+    else if (itemSymbol == ENT_MEDICAL_KIT)
+    {
+        if (currentFloor == 4 && currentRoom == 1 && !objectives[OBJ_PASSENGER_RESCUED])
+        {
+            objectives[OBJ_PASSENGER_RESCUED] = true;
+            applyScoreDelta(score, SCORE_RESCUE_PASSENGER);
+        }
+        else
+        {
+            return false;
+        }
+    }
+    else if (itemSymbol == ENT_CAT_CARRIER)
+    {
+        if (currentFloor == 3 && currentRoom == 3 && !objectives[OBJ_CAT_SECURED])
+        {
+            objectives[OBJ_CAT_SECURED] = true;
+            applyScoreDelta(score, SCORE_SECURE_CAT);
+        }
+        else
+        {
+            return false;
+        }
+    }
+    else
+    {
+        return false;
+    }
+    if (consume)
+        removeItem(inventory, inventoryCount, itemSymbol);
+
+    applyResourceDelta(energy, time, deltaenergy, deltatime);
+    return true;
+}
