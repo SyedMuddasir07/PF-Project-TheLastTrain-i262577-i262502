@@ -1,5 +1,5 @@
 #include "simulator.h"
-#include "physics.h"
+#include "physics.cpp"
 #include "switches.h"
 #include "logger.h"
 #include "viewer_iface.h"
@@ -215,5 +215,31 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
         removeItem(inventory, inventoryCount, itemSymbol);
 
     applyResourceDelta(energy, time, deltaenergy, deltatime);
+    return true;
+}
+
+bool handleUnlockCabinetCommand(const char *code, int currentFloor, int currentRoom,
+                                bool objectives[NUM_OBJECTIVES], int &score,
+                                char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
+                                int &entityCount)
+{
+
+    bool cabinetHere = false;
+    for (int i = 0; i < entityCount; ++i)
+    {
+        if (roomEntities[currentFloor - 1][currentRoom - 1][i] == ENT_CABINET_TRAIN_KEY)
+            cabinetHere = true;
+    }
+    if (!cabinetHere)
+        return false;
+
+    if (objectives[OBJ_CABINET_UNLOCKED])
+        return false;
+
+    if (!verifyCabinetCode(code, objectives))
+        return false;
+
+    objectives[OBJ_CABINET_UNLOCKED] = true;
+    applyScoreDelta(score, SCORE_CABINET_UNLOCK);
     return true;
 }
