@@ -1,6 +1,16 @@
-Game Report | Stopped
-Score 0
-Energy 99
-Time 49
-Passenger rescued 0
-Cat secured 0
+Game Report | Defeat
+Score 280
+Remaining Energy 22
+Remaining Time 0
+-----objective-----
+Master key 1
+Clue 4 Found: 1
+Clue 2 Found: 1
+Clue 7 Found: 1
+Cabinet unlocked: 0
+Train key Found:0
+Fuse installed: 1
+Lift pass Collected:1
+Passenger rescued: 1
+Cat secured 1
+Train prepared 0
