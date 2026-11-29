@@ -1,16 +1,16 @@
-Game Report | Victory
-Score 500
-Remaining Energy 7
-Remaining Time 1
+Game Report | Stopped
+Score 0
+Remaining Energy 100
+Remaining Time 50
 -----objective-----
-Master key 1
-Clue 4 Found: 1
-Clue 2 Found: 1
-Clue 7 Found: 1
-Cabinet unlocked: 1
-Train key Found:1
-Fuse installed: 1
+Master key 0
+Clue 4 Found: 0
+Clue 2 Found: 0
+Clue 7 Found: 0
+Cabinet unlocked: 0
+Train key Found:0
+Fuse installed: 0
 Lift pass Collected:0
-Passenger rescued: 1
-Cat secured 1
-Train prepared 1
+Passenger rescued: 0
+Cat secured 0
+Train prepared 0
