@@ -363,11 +363,10 @@ void runSimulation(int &playerFloor, int &playerRoom,
         else if (cmd == "unlock")
         {
             string code;
-            if (input >> code){
+            if (input >> code)
                 ok = handleUnlockCabinetCommand(code.c_str(), playerFloor, playerRoom,
                                                 objectives, score, roomEntities, count);
-                if (ok)applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
-                              }
+                              
     }
         else if (cmd == "prepare")
         {
