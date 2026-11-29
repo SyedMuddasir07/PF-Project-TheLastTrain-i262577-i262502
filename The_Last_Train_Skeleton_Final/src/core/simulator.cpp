@@ -104,6 +104,8 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
         return false;
     if (itemSymbol == ENT_CLUE_4 || itemSymbol == ENT_CLUE_2 || itemSymbol == ENT_CLUE_7)
         return false;
+    if (itemSymbol == ENT_CAT || itemSymbol == ENT_PASSENGER || itemSymbol == ENT_CONTROL_PANEL )
+        return false; // these are fixtures, not pickable items
     if (itemSymbol == ENT_CABINET_TRAIN_KEY && !objectives[OBJ_CABINET_UNLOCKED])
         return false;
 
@@ -165,7 +167,7 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
     }
     else if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
     {
-        deltatime += BONUS_EMERGENCY_TOOLKIT;
+        deltaenergy += BONUS_EMERGENCY_TOOLKIT;
     }
     else if (itemSymbol == ENT_OBSERVATION_TOKEN)
     {
@@ -346,7 +348,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
                     if (emergencyTripsLeft == 0 &&
                         removeItem(inventory, inventoryCount, ENT_EMERGENCY_CARD))
                     {
-                        emergencyTripsLeft = 1;
+                        emergencyTripsLeft = 3;
                         applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
                         ok = true;
                     }
@@ -361,13 +363,15 @@ void runSimulation(int &playerFloor, int &playerRoom,
         else if (cmd == "unlock")
         {
             string code;
-            if (input >> code)
+            if (input >> code){
                 ok = handleUnlockCabinetCommand(code.c_str(), playerFloor, playerRoom,
                                                 objectives, score, roomEntities, count);
-        }
+                if (ok)applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+                              }
+    }
         else if (cmd == "prepare")
         {
-            bool atTrain = (playerFloor == 2 && playerRoom == 4);
+            bool atTrain = (playerFloor == 5 && playerRoom == 2);
             if (atTrain && objectives[OBJ_TRAIN_KEY] && objectives[OBJ_PASSENGER_RESCUED] &&
                 objectives[OBJ_CAT_SECURED] && !objectives[OBJ_TRAIN_PREPARED])
             {
@@ -378,7 +382,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
         }
         else if (cmd == "board")
         {
-            bool atTrain = (playerFloor == 2 && playerRoom == 4);
+            bool atTrain = (playerFloor == 5 && playerRoom == 2);
             if (atTrain && objectives[OBJ_TRAIN_PREPARED])
             {
                 objectives[OBJ_MISSION_WON] = true;
@@ -427,9 +431,9 @@ void runSimulation(int &playerFloor, int &playerRoom,
     }
 
     // final result
-    if (energy <= 0 || time <= 0)
-        objectives[OBJ_MISSION_FAILED] = true;
     bool won = objectives[OBJ_MISSION_WON];
+    if (!won && (energy <= 0 || time <= 0))
+        objectives[OBJ_MISSION_FAILED] = true;
 
     if (won)
         cout << "Train departed. You won!" << endl;

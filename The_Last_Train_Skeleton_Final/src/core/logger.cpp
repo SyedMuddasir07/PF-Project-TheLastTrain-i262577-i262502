@@ -68,7 +68,7 @@ bool loadGameStateFromFile(const char* filename,           //loading saved game 
     if(en<0||en>MAX_ENERGY) return false;     //Validatation against the range
       if(tm<0||tm>MAX_TIME) return false;
     if(sc<0) return false;
-       if(tr<0||tr>1) return false;
+       if(tr<0||tr>3) return false;
     if(cnt<0||cnt>MAX_INVENTORY_CAPACITY) return false;
 
      char t_inv[MAX_INVENTORY_CAPACITY]={};    //temp array
@@ -142,8 +142,18 @@ void writeGameSummaryReport(const char* filename,          //writing the final r
     else status="Stopped";
     file<<"Game Report | "<<status<<endl;
     file<<"Score "<<score<<endl;
-    file<<"Energy "<<remainingEnergy<<endl;
-    file<<"Time "<<remainingTime<<endl;
-    file<<"Passenger rescued "<<objectives[OBJ_PASSENGER_RESCUED]<<endl;
-    file<<"Cat secured "<<objectives[OBJ_CAT_SECURED]<<endl;
+    file<<"Remaining Energy "<<remainingEnergy<<endl;
+    file<<"Remaining Time "<<remainingTime<<endl;
+    file<<"-----objective-----"<<endl;
+    file<<"Master key "<<objectives[OBJ_MASTER_KEY]<<endl;
+     file<<"Clue 4 Found: "<<objectives[OBJ_CLUE_4]<<endl;
+    file<<"Clue 2 Found: "<<objectives[OBJ_CLUE_2]<<endl;
+    file<<"Clue 7 Found: "<<objectives[OBJ_CLUE_7]<<endl;
+    file<<"Cabinet unlocked: "<<objectives[OBJ_CABINET_UNLOCKED]<<endl;
+    file<<"Train key Found:"<<objectives[OBJ_TRAIN_KEY]<<endl;
+    file<<"Fuse installed: "<<objectives[OBJ_FUSE_INSTALLED]<<endl;
+    file<<"Lift pass Collected:"<<objectives[OBJ_LIFT_PASS]<<endl;
+   file<<"Passenger rescued: "<<objectives[OBJ_PASSENGER_RESCUED]<<endl;
+   file<<"Cat secured "<<objectives[OBJ_CAT_SECURED]<<endl;
+   file<<"Train prepared "<<objectives[OBJ_TRAIN_PREPARED]<<endl;
 }
